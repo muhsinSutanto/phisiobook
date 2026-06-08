@@ -1,8 +1,9 @@
 export const ENDPOINTS = {
     AUTH: {
+        LOGIN: "/auth/login",
         REGISTER: "/auth/register",
         VERIFY_ACC: "/auth/verify-acc",
-
+        RESEND_OTP: "/auth/resend-otp",
     },
     INDICATOR: {
         PAGE: "/indicator/paged",

@@ -5,6 +5,10 @@ export const ENDPOINTS = {
         VERIFY_ACC: "/auth/verify-acc",
         RESEND_OTP: "/auth/resend-otp",
     },
+    BOOKING: {
+        DROPDOWN_CITIES: "/booking/dropdown-cities",
+        DROPDOWN_THERAPIST: "/booking/dropdown-therapist/{cityId}",
+    },
     INDICATOR: {
         PAGE: "/indicator/paged",
         CREATE: "/indicator/create",

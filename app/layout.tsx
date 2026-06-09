@@ -5,6 +5,7 @@ import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { AppShell } from "@/components/app-shell";
 import { QueryProvider } from "@/components/providers/query-provider";
+import { ReduxProvider } from "@/components/providers/redux-provider";
 import { Toaster } from "@/components/ui/toaster";
 
 const _geist = Geist({ subsets: ["latin"] });
@@ -41,11 +42,13 @@ export default function RootLayout({
   return (
     <html lang="id">
       <body className={`font-sans antialiased`}>
-        <QueryProvider>
-          <AppShell>{children}</AppShell>
-          <Toaster />
-          <Analytics />
-        </QueryProvider>
+        <ReduxProvider>
+          <QueryProvider>
+            <AppShell>{children}</AppShell>
+            <Toaster />
+            <Analytics />
+          </QueryProvider>
+        </ReduxProvider>
       </body>
     </html>
   );

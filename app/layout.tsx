@@ -3,7 +3,10 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
-import { BottomNav } from "@/components/bottom-nav";
+import { AppShell } from "@/components/app-shell";
+import { QueryProvider } from "@/components/providers/query-provider";
+import { ReduxProvider } from "@/components/providers/redux-provider";
+import { Toaster } from "@/components/ui/toaster";
 
 const _geist = Geist({ subsets: ["latin"] });
 const _geistMono = Geist_Mono({ subsets: ["latin"] });
@@ -39,13 +42,13 @@ export default function RootLayout({
   return (
     <html lang="id">
       <body className={`font-sans antialiased`}>
-        <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-50">
-          <div className="mx-auto max-w-[450px] bg-white shadow-2xl min-h-screen">
-            <div className="pb-20">{children}</div>
-            <BottomNav />
-          </div>
-        </div>
-        <Analytics />
+        <ReduxProvider>
+          <QueryProvider>
+            <AppShell>{children}</AppShell>
+            <Toaster />
+            <Analytics />
+          </QueryProvider>
+        </ReduxProvider>
       </body>
     </html>
   );

@@ -1,7 +1,7 @@
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
-import { Calendar, MapPin, MessageSquare, Clock, ChevronRight } from "lucide-react"
+import { Calendar, MapPin, MessageSquare, Clock, ChevronRight, User } from "lucide-react"
 
 export default function HomePage() {
   return (
@@ -18,8 +18,10 @@ export default function HomePage() {
                 <p className="text-xs text-muted-foreground">Booking Fisioterapi</p>
               </div>
             </div>
-            <Button size="sm" variant="ghost" className="rounded-full">
-              <div className="h-8 w-8 rounded-full bg-secondary" />
+            <Button size="icon" variant="ghost" className="rounded-full border border-border/70 bg-secondary/70" asChild>
+              <Link href="/login" aria-label="Masuk ke akun">
+                <User className="h-4 w-4" />
+              </Link>
             </Button>
           </div>
         </div>
